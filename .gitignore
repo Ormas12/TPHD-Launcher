@@ -1,0 +1,7 @@
+/runtime/
+/output/
+repo/.git/
+repo/build/
+__pycache__/
+*.pyc
+TPHD-Launcher-Work/

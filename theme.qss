@@ -1,0 +1,40 @@
+/* TPHD-Launcher theme - Qt stylesheet (CSS-like).
+   Edit freely to redesign the UI; launcher.py falls back to a built-in copy of this
+   theme when the file is missing. Object names used by the code:
+   MenuPanel, BuildPanel, InnerPanel, GoldHeading, PhaseTitle, PhaseDesc, PhaseName,
+   PhaseNameActive, PhaseState, PhasePct, PhaseNum + TimelineLine (dynamic property
+   phaseState=pending|active|done|skipped|failed), DangerButton, MutedText, HintText,
+   GoodText, BadText. Ornate plaque buttons (Choose Rom / Build / X / -) are painted
+   from assets\*.png in launcher.py, so they are not styled here. */
+QWidget { background: transparent; color: #f2e9d5; font-family: "Segoe UI"; font-size: 13px; }
+QFrame#MenuPanel, QFrame#BuildPanel { background: rgba(7, 22, 18, 222); border: 2px solid #a8874a; border-radius: 18px; }
+QFrame#InnerPanel { background: rgba(4, 12, 10, 170); border: 1px solid #6d5a33; border-radius: 10px; }
+QLabel#GoldHeading { font-family: "Triforce", "Segoe UI"; color: #e9c877; }
+QLabel#PhaseTitle { font-size: 21px; font-weight: 600; color: #f6ecd2; }
+QLabel#PhaseDesc { color: #b9ac8d; }
+QLabel#PhaseState { color: #9db8a9; font-size: 11px; }
+QLabel#PhaseName { color: #e6dcc2; }
+QLabel#PhaseNameActive { font-weight: 600; color: #ffe9ad; }
+QLabel#PhaseNum { background: #122d27; color: #e9c877; border: 2px solid #a8874a; border-radius: 17px; font-weight: 700; }
+QLabel[phaseState="active"]#PhaseNum { background: #c9a45c; color: #1c1503; border-color: #ffe1a0; }
+QLabel[phaseState="done"]#PhaseNum, QLabel[phaseState="skipped"]#PhaseNum { background: #1d6b5e; color: #d9fff4; border-color: #2dd4bf; }
+QLabel[phaseState="failed"]#PhaseNum { background: #7f1d1d; color: #fecaca; border-color: #f87171; }
+QFrame#TimelineLine { background: #77603a; }
+QFrame[phaseState="done"]#TimelineLine, QFrame[phaseState="skipped"]#TimelineLine { background: #2dd4bf; }
+QLabel#PhasePct { color: #8fd8c8; font-size: 12px; font-weight: 600; }
+QPushButton { background: rgba(18, 40, 34, 215); border: 1px solid #a8874a; border-radius: 8px; padding: 8px 16px; color: #f0d48a; font-weight: 600; }
+QPushButton:hover { background: rgba(36, 68, 56, 235); }
+QPushButton:disabled { background: rgba(20, 24, 22, 180); color: #6f7a70; border-color: #4a4433; }
+QPushButton#DangerButton { background: rgba(58, 26, 30, 215); color: #f3b8b8; border-color: #8a4a4a; }
+QPushButton#DangerButton:hover { background: rgba(84, 34, 40, 235); }
+QProgressBar { background: rgba(4, 12, 10, 200); border: 1px solid #a8874a; border-radius: 10px; height: 24px; text-align: center; color: #ffe9ad; font-weight: 700; }
+QProgressBar::chunk { background: #2dd4bf; border-radius: 9px; }
+QPlainTextEdit { background: rgba(3, 8, 7, 220); border: 1px solid #6d5a33; border-radius: 8px; color: #cfe3d4; font-family: Consolas, monospace; font-size: 11px; }
+QComboBox { background: rgba(4, 12, 10, 210); border: 1px solid #a8874a; border-radius: 8px; padding: 5px 10px; color: #f2e9d5; }
+QComboBox QAbstractItemView { background: #0a1f19; color: #f2e9d5; selection-background-color: #1d6b5e; }
+QCheckBox { color: #e6dcc2; spacing: 8px; }
+QLabel#GoodText { color: #7de8c3; }
+QLabel#BadText { color: #fda4a4; }
+QLabel#MutedText { color: #b3a888; font-size: 12px; }
+QLabel#HintText { color: #8d9c8f; font-size: 11px; }
+QToolTip { background: #0a1f19; color: #f2e9d5; border: 1px solid #a8874a; }

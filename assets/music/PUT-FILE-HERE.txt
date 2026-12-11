@@ -1,0 +1,10 @@
+hyrule-field.wav is bundled: the Hyrule Field day theme (Z2BGM_FIELD_LINK_DAY,
+walking arrangement) extracted from the Wii U dump's JAS sequence archive
+(Audiores\Seqs\Z2SoundSeqs.arc + Z2Sound.baa + Waves) with dolphinsf2, rendered
+with FluidSynth, loop segment repeated x3 for a seamless ~3:16 background loop.
+
+The launcher loops it while a build is running; the Music button (menu options row
+and build page, gold speaker / muted-speaker icons) turns it on/off.
+
+To use a different track, replace hyrule-field.wav with your own file named
+hyrule-field.mp3 (or .wav / .wma / .ogg / .m4a) in this folder.
