@@ -297,6 +297,50 @@ class BuildWorker(QObject):
                         self.local.emit(phase_idx, pct, "Downloading… %d%% (%d MB)" % (pct, done >> 20))
         return dest
 
+    def _remove_tree(self, path):
+        for _attempt in range(4):
+            if not os.path.lexists(path):
+                return True
+            force_rmtree(path)
+            if not os.path.lexists(path):
+                return True
+            time.sleep(1)  # antivirus may hold freshly extracted files briefly
+        return not os.path.lexists(path)
+
+    def _extract_msys2(self, tar_path, work):
+        """Extract the MSYS2 tarball into work\\msys64.
+
+        Any pre-existing (incomplete) msys64 tree is removed first: extracting
+        over it with tar fails on Windows with 'Can't unlink already-existing
+        object: Permission denied' for read-only/generated files (ca-trust
+        bundles), which is exactly what a re-run after a failed first attempt hit.
+        """
+        msys_root = os.path.join(work, "msys64")
+        if os.path.isdir(msys_root):
+            self._emit("Removing incomplete MSYS2 tree at %s before extracting..." % msys_root)
+            if not self._remove_tree(msys_root):
+                raise RuntimeError("Could not remove the incomplete MSYS2 folder at %s. "
+                                   "Close any MSYS2 windows using it, then retry." % msys_root)
+        if shutil.which("tar"):
+            rc = self.run_stream(["tar", "-xf", tar_path, "-C", work])
+            if rc == 0:
+                return
+            self._emit("tar extraction failed (exit %d); retrying clean with Python tarfile..." % rc)
+            if not self._remove_tree(msys_root):
+                raise RuntimeError("Extraction failed and the partial MSYS2 folder at %s "
+                                   "could not be removed. Close any MSYS2 windows using it, then retry." % msys_root)
+        else:
+            self._emit("No system tar found; extracting with Python tarfile...")
+        with tarfile.open(tar_path, "r:xz") as tf:
+            members = tf.getmembers()
+            for i, member in enumerate(members):
+                try:
+                    tf.extract(member, work, filter="data")
+                except TypeError:  # older Python without PEP 706 filters
+                    tf.extract(member, work)
+                if i % 200 == 0:
+                    self.local.emit(1, int(i * 100 / max(1, len(members))), "Extracting MSYS2…")
+
     def install_toolchain(self):
         work = self.work_dir
         msys_root = os.path.join(work, "msys64")
@@ -308,17 +352,7 @@ class BuildWorker(QObject):
                 return os.path.join(work, "devkitPro")
         tar_path = self._download(MSYS2_URL, os.path.join(work, "downloads", "msys2.tar.xz"), 1)
         self.local.emit(1, -1, "Extracting MSYS2…")
-        if shutil.which("tar"):
-            rc = self.run_stream(["tar", "-xf", tar_path, "-C", work])
-            if rc != 0:
-                raise RuntimeError("Extracting the MSYS2 tarball failed (tar exited %d)." % rc)
-        else:
-            with tarfile.open(tar_path, "r:xz") as tf:
-                members = tf.getmembers()
-                for i, member in enumerate(members):
-                    tf.extract(member, work)
-                    if i % 200 == 0:
-                        self.local.emit(1, int(i * 100 / max(1, len(members))), "Extracting MSYS2…")
+        self._extract_msys2(tar_path, work)
         bash_exe = os.path.join(msys_root, "usr", "bin", "bash.exe")
         if not os.path.isfile(bash_exe):
             raise RuntimeError("MSYS2 extraction did not produce usr\\bin\\bash.exe — check disk space.")
