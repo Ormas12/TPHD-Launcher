@@ -43,6 +43,7 @@ TPHD-Launcher\
   Launch-TPHD.ps1        portable-runtime bootstrap (Python/Pillow/Qt) -&gt; launcher.py
   launcher.py            the UI + build worker (PySide6)
   theme.qss              UI theme - edit to redesign (Qt stylesheet, CSS-like)
+  LICENSE                Mozilla Public License 2.0
   assets\                UI artwork (bg.jpg, logo, plaque buttons, Triforce font)
   assets\music\          optional hyrule-field.mp3/.wav - looped during builds
   repo\                  bundled TPHD4Switch source (with the two patches below)
@@ -93,3 +94,30 @@ fine and reaches the title screen — if you test in an emulator, use that linea
 - **Details log** — expand "Details" in the UI; the port also writes
   `sdmc:/switch/tphd/logs/` next to the game on the SD card.
 - Self-check without the UI: `Launch-TPHD.bat --self-test <rom-folder>`
+
+## Credits
+
+This launcher stands on other people's work:
+
+- [TPHD4Switch](https://github.com/supremeowl/TPHD4Switch) by supremeowl: the Twilight Princess HD
+  Switch recompilation bundled in `repo\` (a fork of SwitchWakerHD v1.0.0).
+- [SwitchWakerHD](https://github.com/centollOS/SwitchWakerHD) by centollOS: the Switch port of
+  Wind Waker HD the recompilation is forked from (deko3d renderer, Switch host, menus, build tools).
+- [ZeldaWWHDRecomp](https://github.com/ZeldaWWHDRecomp/ZeldaWWHDRecomp) by Lukas S and contributors:
+  the static recompiler and runtime everything is built on.
+- [twilight-princess-hd-recomp](https://github.com/AsadSi/twilight-princess-hd-recomp) by AsadSi:
+  the Twilight Princess HD support (OS, graphics, sound, file and amiibo calls) ported into TPHD4Switch.
+- [Cemu](https://github.com/cemu-project/Cemu), devkitPro (incl. libnx and deko3d), MSYS2, Python,
+  PySide6/Qt and Pillow — see `repo\THIRD_PARTY.md` for the recompilation's third-party components
+  and their licenses.
+- The bundled Hyrule Field theme was extracted from the game dump with
+  [dolphinsf2](https://github.com/ogumaza/dolphinsf2) and rendered with FluidSynth.
+- Launcher application, fullscreen UI design and artwork: Ormas12.
+
+The Legend of Zelda: Twilight Princess HD is © Nintendo. This project is not affiliated with or endorsed by Nintendo.
+
+## License
+
+[MPL-2.0](LICENSE), like the projects it is based on. Third-party code keeps its own license
+(see `repo\THIRD_PARTY.md`); the bundled TPHD4Switch source in `repo\` is likewise under MPL-2.0
+(see `repo\LICENSE`).
